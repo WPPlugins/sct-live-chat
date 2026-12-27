@@ -1,0 +1,120 @@
+/* The page of Simple Chat in WordPress. */
+@font-face { font-family: "SC Manrope"; font-weight: 500; font-display: swap; src: url("manrope-500.woff2") format("woff2"); }
+@font-face { font-family: "SC Manrope"; font-weight: 700; font-display: swap; src: url("manrope-700.woff2") format("woff2"); }
+@font-face { font-family: "SC Manrope"; font-weight: 800; font-display: swap; src: url("manrope-800.woff2") format("woff2"); }
+
+.sc { --ink: #0b1638; --soft: #52607c; --line: #d9e0ec; --blue: #05f; --mint: #3ddc97; max-width: 1080px; margin: 24px 20px 0 0; color: var(--ink); font: 500 15px/1.5 "SC Manrope", system-ui, sans-serif; }
+.sc *, .sc *::before { box-sizing: border-box; }
+.sc p, .sc h1, .sc h2, .sc dl, .sc dd { margin: 0; padding: 0; color: inherit; font-size: inherit; line-height: inherit; }
+.sc b { font-weight: 700; }
+.sc-i { flex: none; width: 20px; height: 20px; fill: none; stroke: currentcolor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.sc a:focus-visible, .sc button:focus-visible, .sc summary:focus-visible, .sc textarea:focus-visible { outline: 3px solid #7ab6ff; outline-offset: 3px; box-shadow: none; }
+
+/* The night sky: one thing to do, or what happens now. */
+.sc-sky { position: relative; overflow: hidden; padding: 26px 32px 44px; border-radius: 28px; background: radial-gradient(#ffffff1f 1px, transparent 1.3px) 0 0 / 24px 24px, radial-gradient(70% 90% at 50% 115%, #0a3fd0, transparent), #050b22; color: #fff; }
+.sc-is-on { background: radial-gradient(#ffffff1f 1px, transparent 1.3px) 0 0 / 24px 24px, radial-gradient(60% 110% at 100% 0, #0a3fd0, transparent), #050b22; }
+.sc-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; min-height: 40px; }
+.sc-top img { display: block; }
+.sc-who { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+.sc-who span { text-transform: uppercase; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: #ffffff26; }
+.sc .sc-note { max-width: 560px; margin: 20px auto 0; padding: 12px 18px; border-radius: 14px; background: #d5f7e7; color: #00452f; text-align: center; }
+.sc .sc-bad { background: #ffe1de; color: #7c1712; }
+
+.sc-is-new { text-align: center; }
+.sc-link { display: flex; align-items: center; justify-content: center; gap: 18px; margin: 30px 0 26px; }
+.sc-from { display: grid; place-items: center; width: 84px; height: 84px; border-radius: 26px; background: #fff; color: #21759b; }
+.sc-from .dashicons { width: 52px; height: 52px; font-size: 52px; }
+.sc-line { width: 130px; height: 8px; background: radial-gradient(circle, #7ab6ff 3px, transparent 3.5px) 0 0 / 16px 8px; animation: sc-go 1s linear infinite; }
+.sc-cloud { flex: none; width: 124px; height: auto; overflow: visible; }
+.sc-eyes { transform-box: fill-box; transform-origin: center; animation: sc-blink 5s infinite; }
+.sc-pupils { animation: sc-look 8s ease-in-out infinite; }
+.sc-asleep { opacity: .55; filter: saturate(.3); }
+.sc-asleep .sc-eyes { animation: none; transform: scaleY(.12); }
+@keyframes sc-go { to { background-position: 16px 0; } }
+@keyframes sc-blink { 0%, 94%, 100% { transform: none; } 97% { transform: scaleY(.08); } }
+@keyframes sc-look { 0%, 25%, 100% { transform: none; } 35%, 55% { transform: translate(-7px, 3px); } 65%, 90% { transform: translate(4px, -2px); } }
+
+.sc h1 { color: #fff; font-size: 40px; font-weight: 800; line-height: 1.1; letter-spacing: -.035em; text-wrap: balance; }
+.sc .sc-lead { margin: 10px 0 26px; color: #c0cbe6; font-size: 17px; overflow-wrap: anywhere; }
+.sc .sc-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 8px 28px; border: 0; border-radius: 27px; font: 700 16px/1.3 "SC Manrope", system-ui, sans-serif; text-decoration: none; cursor: pointer; transition: background-color .15s, transform .15s; }
+.sc .sc-btn:hover { transform: translateY(-1px); }
+.sc .sc-blue { background: var(--blue); color: #fff; box-shadow: 0 0 0 1px #ffffff2b inset, 0 14px 30px -10px var(--blue); }
+.sc .sc-blue:hover { background: #2b70ff; }
+.sc .sc-glass { background: #ffffff1c; color: #fff; }
+.sc .sc-glass:hover { background: #ffffff2e; }
+.sc .sc-small { min-height: 44px; padding: 6px 20px; background: #e4ebf7; color: var(--ink); font-size: 14px; }
+.sc .sc-red { background: #ffe1de; color: #8c1d18; }
+.sc .sc-under { margin-top: 18px; color: #c0cbe6; }
+.sc-under a { color: #fff; font-weight: 700; text-underline-offset: 4px; }
+
+.sc-now { display: flex; align-items: center; justify-content: space-between; gap: 32px; margin-top: 34px; }
+.sc-now .sc-cloud { width: 230px; margin-right: 24px; }
+.sc .sc-pill { display: inline-flex; align-items: center; gap: 9px; margin-bottom: 14px; padding: 6px 14px 6px 12px; border-radius: 20px; background: #ffffff1c; font-size: 14px; font-weight: 700; overflow-wrap: anywhere; }
+.sc-pill i { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 0 4px #3ddc9740; }
+.sc-is-off .sc-pill i { background: #9aa6c2; box-shadow: none; }
+.sc-two { display: flex; flex-wrap: wrap; gap: 10px; }
+.sc .sc-numbers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 36px -32px -44px; border-top: 1px solid #ffffff24; background: #02050f66; }
+.sc-numbers div { display: flex; flex-direction: column-reverse; padding: 18px 32px 22px; }
+.sc-numbers div + div { border-left: 1px solid #ffffff24; }
+.sc-numbers dt { color: #c0cbe6; font-weight: 500; }
+.sc .sc-numbers dd { font-size: 40px; font-weight: 800; line-height: 1.1; letter-spacing: -.03em; }
+
+.sc-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+.sc-tiles a { display: flex; align-items: center; gap: 14px; padding: 18px 20px; border-radius: 20px; background: #fff; color: var(--soft); text-decoration: none; transition: box-shadow .15s, transform .15s; }
+.sc-tiles a:hover { box-shadow: 0 12px 30px -14px #0b163866; transform: translateY(-2px); }
+.sc-tiles .sc-i { box-sizing: content-box; padding: 11px; border-radius: 14px; background: #e2ecff; color: var(--blue); }
+.sc-tiles b { display: block; color: var(--ink); font-size: 16px; }
+
+/* Several websites: one login, or one for each. */
+.sc-many { margin-top: 12px; padding: 30px 32px 32px; border-radius: 28px; background: #fff; }
+.sc .sc-many h2 { font-size: 22px; font-weight: 800; letter-spacing: -.02em; }
+.sc-many p { color: var(--soft); }
+.sc-many > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; margin-top: 22px; }
+.sc-many > div > div + div { padding-left: 32px; border-left: 1px solid var(--line); }
+.sc-many > div b { display: block; margin-top: 14px; font-size: 17px; }
+.sc-sites { display: flex; align-items: center; gap: 6px; height: 44px; }
+.sc-sites i { width: 34px; height: 28px; border: 2px solid #b4236b; border-top-width: 8px; border-radius: 7px; }
+.sc-sites i:nth-of-type(2) { border-color: #067647; }
+.sc-sites i:nth-of-type(3) { border-color: #b54708; }
+.sc-sites em { width: 40px; height: 6px; margin: 0 4px; background: radial-gradient(circle, #8fa3c7 2px, transparent 2.5px) 0 0 / 10px 6px; }
+.sc-sites .sc-cloud { width: 48px; }
+.sc-apart em { width: 24px; }
+.sc-apart .sc-cloud + i { margin-left: 26px; }
+
+.sc-more { margin: 12px 0 32px; }
+.sc-more details { padding: 0 32px; border-radius: 20px; background: #fff; }
+.sc-more summary { display: flex; align-items: center; gap: 10px; min-height: 56px; font-weight: 700; cursor: pointer; list-style: none; }
+.sc-more summary::-webkit-details-marker { display: none; }
+.sc-more summary .sc-i { width: 18px; height: 18px; transition: transform .15s; }
+.sc-more details[open] summary .sc-i { transform: rotate(180deg); }
+.sc .sc-more details > p { padding: 4px 0 18px; }
+.sc .sc-more details > p:has(label) { padding-bottom: 6px; }
+.sc-more p:has(.sc-btn) { display: flex; flex-wrap: wrap; gap: 10px; }
+.sc-more textarea { width: 100%; margin-bottom: 12px; padding: 12px; border: 1px solid #a9b6cf; border-radius: 12px; font: 14px/1.5 ui-monospace, Consolas, monospace; }
+
+@media (max-width: 960px) {
+	.sc-now .sc-cloud { width: 150px; margin: 0; }
+	.sc-tiles { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 782px) {
+	.sc { margin: 14px 10px 0 0; }
+	.sc-sky { padding: 20px 20px 34px; border-radius: 24px; }
+	.sc h1 { font-size: 31px; }
+	.sc-now .sc-cloud { display: none; }
+	.sc-link { gap: 12px; margin-top: 26px; }
+	.sc-from { width: 68px; height: 68px; border-radius: 21px; }
+	.sc-line { width: 64px; }
+	.sc-link .sc-cloud { width: 96px; }
+	.sc-sky .sc-btn { width: 100%; }
+	.sc .sc-numbers { margin: 28px -20px -34px; }
+	.sc-numbers div { padding: 14px 14px 18px; }
+	.sc-numbers dt { font-size: 13px; }
+	.sc .sc-numbers dd { font-size: 32px; }
+	.sc-many { padding: 24px 20px; }
+	.sc-many > div { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+	.sc-many > div > div + div { padding: 22px 0 0; border-top: 1px solid var(--line); border-left: 0; }
+	.sc-more details { padding: 0 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.sc * { animation: none !important; transition: none !important; }
+}
